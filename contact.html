@@ -4,13 +4,87 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.5;
+        padding: 1rem;
+        max-width: 760px;
+        margin: auto;
+      }
+      form {
+        margin: 1rem 0 1.5rem;
+        display: grid;
+        gap: 0.5rem;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        font-weight: 600;
+      }
+      input,
+      textarea {
+        padding: 0.5rem;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        padding: 0.6rem 1rem;
+        font-size: 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      #messages {
+        margin-top: 1rem;
+        border-top: 1px solid #eee;
+        padding-top: 1rem;
+      }
+      .message {
+        border: 1px solid #f0f0f0;
+        padding: 0.6rem;
+        margin-bottom: 0.6rem;
+        border-radius: 6px;
+        background: #fafafa;
+      }
+      .message small {
+        color: #666;
+      }
+      #form-status {
+        margin-top: 0.5rem;
+        color: green;
+      }
+    </style>
   </head>
   <body>
     <h1>Contact Us</h1>
     <p>You can reach us via this page.</p>
+    <form id="contact-form" novalidate>
+      <label for="name"
+        >Name
+        <input id="name" name="name" type="text" required />
+      </label>
+      <label for="email"
+        >Email
+        <input id="email" name="email" type="email" required />
+      </label>
+      <label for="message"
+        >Message
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </label>
+      <div>
+        <button type="submit">Send Message</button>
+        <button type="button" id="clear-storage">Clear saved messages</button>
+      </div>
+    </form>
+    <div id="form-status" role="status" aria-live="polite"></div>
+
+    <button id="toggle-messages" type="button">Show saved messages</button>
+    <div id="messages" hidden></div>
     <nav>
       <a href="index.html">Home</a> | <a href="about.html">About</a> |
       <a href="contact.html">Contact</a>
     </nav>
+    <script src="contact.js"></script>
   </body>
 </html>
